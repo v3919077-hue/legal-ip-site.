@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Юридична консультація — технічна діагностика</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+main{max-width:680px;margin:7vh auto;padding:28px;background:white;border-radius:16px;box-shadow:0 8px 30px #0001}
+h1{line-height:1.15}.notice{background:#eef4ff;padding:16px;border-radius:10px}
+button{background:#1459c7;color:white;border:0;border-radius:9px;padding:13px 18px;font-size:16px}
+button:disabled{opacity:.6}small{color:#586574}
+</style></head><body><main>
+<h1>Юридична консультація</h1>
+<p>Інформаційна сторінка для звернення щодо юридичних послуг.</p>
+<section class="notice"><h2>Згода на технічну діагностику</h2>
+<p>Якщо ви погодитеся, сайт збереже вашу IP-адресу та час надання згоди.
+Ці дані використовуються лише для технічної діагностики та захисту сайту.
+Дані не передаються рекламодавцям. Запис зберігається в оперативній пам’яті
+сервера й може бути втрачений після перезапуску.</p>
+<p>Натискаючи кнопку нижче, ви добровільно погоджуєтеся на такий збір.
+Якщо не погоджуєтеся, просто закрийте сторінку — дані не надсилатимуться.</p>
+<button id="agree">Погоджуюся на технічну діагностику</button><p id="status" role="status"></p>
+</section><p><small>Демонстраційний шаблон. Перед реальним використанням додайте
+контакти оператора даних, строк зберігання та порядок відкликання згоди.</small></p>
+</main><script>
+document.getElementById('agree').addEventListener('click',async()=>{
+const b=document.getElementById('agree'),s=document.getElementById('status');b.disabled=true;
+try{const r=await fetch('/api/consent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true})});
+if(!r.ok)throw Error('Не вдалося зберегти згоду.');s.textContent='Дякуємо. Згоду та технічний запис збережено.'}
+catch(e){s.textContent=e.message;b.disabled=false}});
+</script></body></html>
